@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "712498660540",
+    "firebase_url": "https://movil3431-89ca1-default-rtdb.firebaseio.com",
+    "project_id": "movil3431-89ca1",
+    "storage_bucket": "movil3431-89ca1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:712498660540:android:374e5a3ff97b2225bcbcb9",
+        "android_client_info": {
+          "package_name": "com.example.myapplication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEgbf57A2HNGQOfUTDTWMpnd8tbO-5bZY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:712498660540:android:d5e4b2a028a6f40fbcbcb9",
+        "android_client_info": {
+          "package_name": "com.example.tareasem04"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEgbf57A2HNGQOfUTDTWMpnd8tbO-5bZY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

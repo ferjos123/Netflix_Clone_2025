@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1083771713633",
+    "firebase_url": "https://netflixclone-55e6f-default-rtdb.firebaseio.com",
+    "project_id": "netflixclone-55e6f",
+    "storage_bucket": "netflixclone-55e6f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1083771713633:android:dd52caa5196d27a961d220",
+        "android_client_info": {
+          "package_name": "com.example.practica"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbw-PEudvQwnkPwbA60gIIVemJsnv35_o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

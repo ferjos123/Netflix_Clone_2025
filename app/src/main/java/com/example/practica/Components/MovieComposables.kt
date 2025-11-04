@@ -28,55 +28,87 @@ import com.example.practica.Models.Movie
 import com.example.practica.Data.RetrofitInstance
 import com.example.practica.Data.ApiKeys
 import com.example.practica.Models.Cast
+import com.example.practica.Models.Serie
 import com.example.practica.Utils.getProfileUrl
 import kotlinx.coroutines.launch
 
 @Composable
 fun MoviesRow(
     title: String,
-    fetchMovies: suspend () -> List<Movie>,   // 👈 función que obtiene las pelis
+    fetchMovies: suspend () -> List<Movie>,
+    searchQuery: String = "",
     onMovieClick: (Movie) -> Unit
 ) {
     var movies by remember { mutableStateOf<List<Movie>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
 
-    val scope = rememberCoroutineScope()
-
-    LaunchedEffect(title) {
-        scope.launch {
-            try {
-                movies = fetchMovies()
-            } catch (e: Exception) {
-                Log.e("MoviesRow", "Error fetching movies: ${e.message}", e)
-                error = e.message ?: "Error desconocido"
-            } finally {
-                isLoading = false
-            }
+    // Traer películas solo una vez
+    LaunchedEffect(Unit) {
+        try {
+            movies = fetchMovies()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            error = e.message ?: "Error desconocido"
+        } finally {
+            isLoading = false
         }
     }
 
-    Column(modifier = Modifier.fillMaxWidth()) {
+    // Filtrar en memoria
+    val filtered = remember(movies, searchQuery) {
+        if (searchQuery.isBlank()) {
+            movies
+        } else {
+            movies.filter { it.title.orEmpty().contains(searchQuery, ignoreCase = true) }
+        }
+    }
+
+    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         Text(
             text = title,
-            fontSize = 18.sp,
             color = Color.White,
-            modifier = Modifier.padding(start = 8.dp, bottom = 8.dp)
+            fontSize = 20.sp,
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
+
         when {
-            isLoading -> Text("Cargando...", color = Color.Gray, modifier = Modifier.padding(start = 8.dp))
-            error != null -> Text("Error: $error", color = Color.Red, modifier = Modifier.padding(start = 8.dp))
+            isLoading -> Text("Cargando...", color = Color.Gray, modifier = Modifier.padding(16.dp))
+            error != null -> Text("Error: $error", color = Color.Red, modifier = Modifier.padding(16.dp))
+            filtered.isEmpty() -> Text("No hay resultados", color = Color.Gray, modifier = Modifier.padding(16.dp))
             else -> LazyRow(
                 contentPadding = PaddingValues(horizontal = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(movies) { movie ->
-                    MovieItem(movie = movie, onClick = { onMovieClick(movie) })
+                items(filtered) { movie ->
+                    Column(
+                        modifier = Modifier
+                            .padding(8.dp)
+                            .clickable { onMovieClick(movie) }
+                    ) {
+                        AsyncImage(
+                            model = "https://image.tmdb.org/t/p/w500${movie.poster_path}",
+                            contentDescription = movie.title.orEmpty(),
+                            modifier = Modifier
+                                .height(180.dp)
+                                .width(120.dp)
+                                .clip(RoundedCornerShape(8.dp)),
+                            contentScale = ContentScale.Crop
+                        )
+                        Text(
+                            text = movie.title.orEmpty(),
+                            color = Color.White,
+                            fontSize = 14.sp,
+                            maxLines = 1,
+                            modifier = Modifier.width(120.dp)
+                        )
+                    }
                 }
             }
         }
     }
 }
+
 
 @Composable
 fun MovieItem(movie: Movie, onClick: () -> Unit) {
@@ -156,5 +188,85 @@ fun CastItem(cast: Cast) {
         )
     }
 }
+
+//series
+@Composable
+fun SeriesRow(
+    title: String,
+    fetchSeries: suspend () -> List<Serie>,
+    searchQuery: String = "",
+    onSerieClick: (Serie) -> Unit
+) {
+    var series by remember { mutableStateOf<List<Serie>>(emptyList()) }
+    var isLoading by remember { mutableStateOf(true) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    // Traemos la lista UNA VEZ cuando el composable entra en escena
+    LaunchedEffect(Unit) {
+        try {
+            series = fetchSeries()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            error = e.message ?: "Error desconocido"
+        } finally {
+            isLoading = false
+        }
+    }
+
+    // Filtrado en memoria; se recalcula solo cuando cambian `series` o `searchQuery`
+    val filtered = remember(series, searchQuery) {
+        if (searchQuery.isBlank()) {
+            series
+        } else {
+            series.filter { it.name.orEmpty().contains(searchQuery, ignoreCase = true) }
+        }
+    }
+
+    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        Text(
+            text = title,
+            color = Color.White,
+            fontSize = 20.sp,
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
+
+        when {
+            isLoading -> Text("Cargando...", color = Color.Gray, modifier = Modifier.padding(16.dp))
+            error != null -> Text("Error: $error", color = Color.Red, modifier = Modifier.padding(16.dp))
+            filtered.isEmpty() -> Text("No hay resultados", color = Color.Gray, modifier = Modifier.padding(16.dp))
+            else -> LazyRow(
+                contentPadding = PaddingValues(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(filtered) { serie ->
+                    Column(
+                        modifier = Modifier
+                            .padding(8.dp)
+                            .clickable { onSerieClick(serie) }
+                    ) {
+                        AsyncImage(
+                            model = "https://image.tmdb.org/t/p/w500${serie.poster_path}",
+                            contentDescription = serie.name.orEmpty(),
+                            modifier = Modifier
+                                .height(180.dp)
+                                .width(120.dp)
+                                .clip(RoundedCornerShape(8.dp)),
+                            contentScale = ContentScale.Crop
+                        )
+                        Text(
+                            text = serie.name.orEmpty(),
+                            color = Color.White,
+                            fontSize = 14.sp,
+                            maxLines = 1,
+                            modifier = Modifier.width(120.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+
 
 

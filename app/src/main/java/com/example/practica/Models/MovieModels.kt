@@ -10,7 +10,10 @@ data class Movie(
     val title: String?,
     val poster_path: String?,
     val overview: String?
-)
+){
+    // Constructor vacío requerido por Firebase
+    constructor() : this(0, null, null, null)
+}
 
 data class Credits(
     val cast: List<Cast>,

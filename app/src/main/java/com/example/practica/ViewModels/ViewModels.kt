@@ -20,9 +20,11 @@ class MovieDetailViewModel : ViewModel() {
     fun loadMovieDetails(movieId: Int, apiKey: String) {
         viewModelScope.launch {
             try {
+                // Llamadas a Retrofit
                 val movie = RetrofitInstance.api.getMovieDetails(movieId, apiKey, "es-ES")
                 val credits = RetrofitInstance.api.getMovieCredits(movieId, apiKey, "es-ES")
 
+                // Actualizar states
                 _movieDetail.value = movie
                 _castList.value = credits.cast
             } catch (e: Exception) {
@@ -31,3 +33,5 @@ class MovieDetailViewModel : ViewModel() {
         }
     }
 }
+
+

@@ -3,6 +3,8 @@ package com.example.practica.Data
 import com.example.practica.Models.Credits
 import com.example.practica.Models.Movie
 import com.example.practica.Models.MovieResponse
+import com.example.practica.Models.SerieDetailResponse
+import com.example.practica.Models.SeriesResponse
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -27,6 +29,8 @@ interface MovieApi {
         @Query("language") language: String = "es-ES"
     ): Credits
 
+
+
     // Tendencias (puede ser "day" o "week")
     @GET("trending/movie/week")
     suspend fun getTrendingMovies(
@@ -50,4 +54,29 @@ interface MovieApi {
         @Query("language") language: String = "es-ES",
         @Query("page") page: Int = 1
     ): MovieResponse
+
+    // Series
+    @GET("tv/popular")
+    suspend fun getPopularSeries(
+        @Query("api_key") apiKey: String,   // 👈 Debe ser String
+        @Query("language") language: String
+    ): SeriesResponse
+
+    @GET("tv/{series_id}")
+    suspend fun getSeriesDetail(
+        @Path("series_id") seriesId: Int,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String = "es-ES"
+    ): SerieDetailResponse
+
+    @GET("movie/{movie_id}")
+    suspend fun getMovieById(
+        @Path("movie_id") movieId: Int,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String = "es-ES"
+    ): Movie
+
+
+
+
 }
